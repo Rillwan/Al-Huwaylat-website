@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Al Huwaylat Electronics - responsive layouts (mobile-first, min-width queries)
+   Breakpoints: 380 (small phones), 640 (large phones), 768 (tablet),
+   1024 (laptop), 1184 (full navigation), 1536 (large desktop)
+   ========================================================================== */
+
+/* Header actions: WhatsApp lives in the sticky mobile bar on small screens */
+.header-wa { display: none; }
+
+@media (max-width: 379px) {
+  :root { --gutter: 16px; }
+  .brand-ar { display: none; }
+  .brand-name { font-size: 0.92rem; }
+  .btn-lg { padding-inline: 18px; }
+  .area-list { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 640px) {
+  :root { --gutter: 28px; }
+  .header-wa { display: inline-flex; }
+  .header-wa span { display: inline; }
+  .site-header { padding-inline: 20px; }
+  .mobile-menu-cta { grid-template-columns: 1fr 1fr; }
+  .area-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .hemaya-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hemaya-cards > :last-child { grid-column: 1 / -1; }
+  .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 768px) {
+  .hero { padding-top: calc(var(--header-h) + 64px); }
+  .trust-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trust-lead { grid-column: 1 / -1; grid-template-columns: auto 1fr; column-gap: 28px; align-items: center; padding: 36px; }
+  .trust-lead .icon-tile { grid-row: 1 / span 3; }
+  .services-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .products-grid .c-1 { grid-column: 1 / -1; min-height: 340px; }
+  .section-head-row { grid-template-columns: 1fr auto; }
+  .cta-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cta-details > div:first-child { grid-column: 1 / -1; }
+}
+
+@media (min-width: 1024px) {
+  body { padding-bottom: 0; }
+  .mobile-bar { display: none; }
+  .wa-float { display: grid; }
+
+  .hero { padding-bottom: 88px; }
+  .hero-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 64px; }
+  .hero-frame { aspect-ratio: 4 / 4.7; }
+  .float-award { left: -28px; bottom: 36px; }
+  .float-cert { right: -12px; top: 36px; }
+
+  .trust-grid { grid-template-columns: 1.15fr 1fr 1fr; }
+  .trust-lead { grid-column: 1; grid-row: 1 / span 2; display: grid; grid-template-columns: 1fr; align-content: space-between; min-height: 420px; padding: 36px; }
+  .trust-lead .icon-tile { grid-row: auto; }
+  .trust-card:last-child { grid-column: 2 / span 2; }
+
+  .about-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; }
+  .about-copy { position: sticky; top: 120px; }
+  .about-frame { aspect-ratio: 4 / 3.4; }
+
+  .hemaya-head { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 64px; }
+  .hemaya-body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: stretch; }
+  .hemaya-frame { aspect-ratio: auto; min-height: 520px; }
+  .hemaya-cards { grid-template-columns: 1fr; }
+  .hemaya-cards > :last-child { grid-column: auto; }
+  .card-dark { grid-template-columns: auto 1fr; column-gap: 20px; padding: 26px; }
+  .card-dark .icon-tile { grid-row: 1 / span 2; }
+
+  .services-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .service-card { grid-template-rows: auto 1fr; }
+  .s-1 { grid-column: span 7; }
+  .s-2 { grid-column: span 5; }
+  .s-3 { grid-column: span 5; }
+  .s-4 { grid-column: span 7; }
+  .s-5 { grid-column: span 6; }
+  .s-6 { grid-column: span 6; }
+  .s-1 .service-media, .s-4 .service-media { aspect-ratio: 16 / 9; }
+
+  .products-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .products-grid .c-1, .products-grid .c-2, .products-grid .c-3 { grid-column: span 2; min-height: 400px; }
+  .products-grid .c-4, .products-grid .c-5 { grid-column: span 3; min-height: 340px; }
+
+  .coverage-grid { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 72px; }
+  .map-card, .map-card iframe { min-height: 520px; }
+  .area-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .cta-card { grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 56px; }
+  .cta-details { grid-template-columns: 1fr; }
+  .cta-details > div:first-child { grid-column: auto; }
+
+  .footer-grid { grid-template-columns: 1.4fr 1fr 1.3fr 1fr; gap: 48px; }
+}
+
+@media (min-width: 1184px) {
+  .primary-nav { display: flex; }
+  .menu-toggle { display: none; }
+  .mobile-menu { display: none !important; }
+  .header-pill { padding-left: 22px; }
+}
+
+@media (min-width: 1536px) {
+  .container, .header-pill { width: min(1360px, 100% - 96px); }
+  .header-pill { width: min(1360px, 100%); }
+  .h-display { font-size: 5.2rem; }
+}
+
+/* Inner pages ------------------------------------------------------------ */
+@media (min-width: 768px) {
+  .expertise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .recognition-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .page-hero-single .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .page-hero-single .h-display { max-width: 20ch; }
+  .story-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 80px; }
+  .story-head { position: sticky; top: 120px; }
+  .principles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .timeline-layout { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 80px; }
+  .timeline-layout > :first-child { position: sticky; top: 120px; }
+  .expertise-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .recognition-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .recognition-grid .card-dark { grid-template-columns: 1fr; padding: 28px; }
+  .svc-sticky { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: start; }
+  .svc-sticky-media { display: block; position: sticky; top: 112px; height: min(640px, calc(100vh - 150px)); }
+  .svc-sticky-list { gap: 0; }
+  .svc-detail { min-height: 78vh; align-content: center; }
+  .svc-mobile-media { display: none; }
+  html.js:not(.no-anim) .svc-detail { opacity: 0.3; transition: opacity 0.5s var(--ease); }
+  html.js:not(.no-anim) .svc-detail.is-active { opacity: 1; }
+  .to-top { display: grid; }
+}
+
+/* Hemaya, Products, Contact ---------------------------------------------- */
+@media (min-width: 640px) {
+  .pcat-banner { min-height: 300px; }
+  .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .badge-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sector-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1024px) {
+  .badge-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .hm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pf-bar { grid-template-columns: minmax(0, 1fr) 340px; align-items: center; top: 92px; }
+  .pgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contact-cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .contact-layout { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 40px; }
+  .side-stack { position: sticky; top: 112px; }
+  .form-grid .field-half { display: grid; }
+}
+
+@media (min-width: 1280px) {
+  .pgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

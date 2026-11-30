@@ -1,0 +1,51 @@
+/* ==========================================================================
+   Al Huwaylat Electronics - animation states
+   Initial hidden states apply only while JavaScript and GSAP are expected to run.
+   `no-anim` (library failed to load) and prefers-reduced-motion show everything.
+   ========================================================================== */
+
+html.js [data-reveal],
+html.js [data-stagger] > *,
+html.js [data-hero-item] { opacity: 0; }
+
+html.js [data-img-reveal],
+html.js [data-hero-frame] { clip-path: inset(100% 0 0 0 round var(--r-xl)); }
+
+/* Split heading words */
+.split-word { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.split-inner { display: inline-block; will-change: transform; }
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* Floating hero cards drift slowly (uses the independent `translate` property so GSAP transforms are untouched) */
+@keyframes float-bob {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -7px; }
+}
+.float-award { animation: float-bob 6s ease-in-out infinite; }
+.float-cert { animation: float-bob 7s ease-in-out -2s infinite; }
+
+/* Fallbacks */
+html.no-anim [data-reveal],
+html.no-anim [data-stagger] > *,
+html.no-anim [data-hero-item] { opacity: 1 !important; transform: none !important; }
+html.no-anim [data-img-reveal],
+html.no-anim [data-hero-frame] { clip-path: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  html.js [data-reveal],
+  html.js [data-stagger] > *,
+  html.js [data-hero-item] { opacity: 1 !important; transform: none !important; }
+  html.js [data-img-reveal],
+  html.js [data-hero-frame] { clip-path: none !important; }
+  .float-award, .float-cert { animation: none; }
+  .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none; }
+  .marquee ul[aria-hidden="true"] { display: none; }
+  .pl-half, .pl-center, .header-pill, .menu-toggle span, .nav-pill, .svc-stage img { transition-duration: 0.01ms !important; }
+  .tilt { transform: none; }
+  .timeline::after { transform: none; }
+}
